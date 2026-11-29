@@ -518,3 +518,10 @@ Izvor: Windsor.ai, povezani GA4 okretaji.com, Instagram okretaji, Facebook Organ
 - U ovom koraku provjerena je analitika i evidentiran prijedlog pokusa. Objave i pozivi čekaju provedbu.
 
 - Provedba 28. studenoga 2026. Facebook stranica Okretaji reagirala je i komentirala objavu o zajedničkom dolasku vozača na Márquezovu konferenciju u grupi [MotoGP MM93 fans Croatia](https://www.facebook.com/groups/374850504994828/). Komentar je potvrđen pod imenom stranice. Pozivi nisu poslani. Klik na broj reakcija na Simoncellijevu Reelu dodao je reakciju stranice. Automatska provjera odbila je uklanjanje te reakcije bez odobrenja.
+
+### 29.11.2026. · Automatski poredak posljednje utrke
+
+- Naslovnice i rubrike F1/MotoGP na HR, EN i DE prikazuju pobjednika, drugo i treće mjesto te cijeli poredak glavne utrke s momčadima i bodovima.
+- `scripts/race_results.py` preuzima rezultate F1 iz Jolpice i MotoGP klasifikaciju glavne utrke iz MotoGP Results API-ja. Svaka se serija osvježava zasebno. Ako novi rezultat još nije objavljen ili izvor zakaže, ostaje prethodni poredak.
+- Workflow `osvjezi-rezultate.yml` provjerava podatke svakih pet minuta od petka do ponedjeljka, ostatak tjedna svaka tri sata. Prikaz izravno čita javni `race-results.json` s glavne grane i koristi objavljenu kopiju ako taj pristup privremeno zakaže. Otvorena stranica podatke provjerava jednom u minuti dok je vidljiva.
+- Vrijeme prikaza ovisi o objavi klasifikacije, rasporedu GitHub Actions i predmemoriji GitHuba. Za ručno osvježavanje pokrenuti **Osvježi rezultate F1 i MotoGP** na kartici Actions.

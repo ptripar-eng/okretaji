@@ -1,0 +1,25 @@
+.race-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.race-result {
+  margin: 0 0 18px;
+  padding: 18px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+}
+
+.race-result h2, .race-result h3 { margin: 0 0 8px; }
+.race-result-name { margin: 0 0 8px; }
+.race-result ol { margin: 0 0 12px; padding-inline-start: 24px; }
+.race-result li:first-child { font-weight: 700; }
+.race-result summary { cursor: pointer; font-weight: 700; }
+.race-result-table { overflow-x: auto; margin-top: 8px; }
+.race-result-table table { width: 100%; border-collapse: collapse; }
+.race-result-table th, .race-result-table td {
+  padding: 7px 5px;
+  text-align: start;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
