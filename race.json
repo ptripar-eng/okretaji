@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T07:38+00:00",
+ "updated": "2026-11-29T20:39+00:00",
  "season": "2026",
  "round": 22,
  "rounds": 23,
@@ -28,6 +28,12 @@
   }
  },
  "winners": [
+  {
+   "season": "2026",
+   "driver": "Andrea Kimi Antonelli",
+   "team": "Mercedes",
+   "grid": "2"
+  },
   {
    "season": "2025",
    "driver": "Max Verstappen",
@@ -59,39 +65,39 @@
    "driver": "Andrea Kimi Antonelli",
    "code": "ANT",
    "team": "Mercedes",
-   "points": 402.0,
-   "wins": 9
+   "points": 427.0,
+   "wins": 10
   },
   {
    "pos": 2,
    "driver": "Max Verstappen",
    "code": "VER",
    "team": "Red Bull",
-   "points": 304.0,
+   "points": 316.0,
    "wins": 4
   },
   {
    "pos": 3,
-   "driver": "Lewis Hamilton",
-   "code": "HAM",
-   "team": "Ferrari",
-   "points": 267.0,
-   "wins": 1
-  },
-  {
-   "pos": 4,
    "driver": "George Russell",
    "code": "RUS",
    "team": "Mercedes",
-   "points": 264.0,
+   "points": 282.0,
    "wins": 3
+  },
+  {
+   "pos": 4,
+   "driver": "Lewis Hamilton",
+   "code": "HAM",
+   "team": "Ferrari",
+   "points": 275.0,
+   "wins": 1
   },
   {
    "pos": 5,
    "driver": "Lando Norris",
    "code": "NOR",
    "team": "McLaren",
-   "points": 264.0,
+   "points": 274.0,
    "wins": 3
   },
   {
@@ -99,7 +105,7 @@
    "driver": "Charles Leclerc",
    "code": "LEC",
    "team": "Ferrari",
-   "points": 250.0,
+   "points": 256.0,
    "wins": 1
   },
   {
@@ -107,7 +113,7 @@
    "driver": "Oscar Piastri",
    "code": "PIA",
    "team": "McLaren",
-   "points": 167.0,
+   "points": 182.0,
    "wins": 0
   },
   {
@@ -115,7 +121,7 @@
    "driver": "Isack Hadjar",
    "code": "HAD",
    "team": "Red Bull",
-   "points": 122.0,
+   "points": 126.0,
    "wins": 0
   },
   {
@@ -123,7 +129,7 @@
    "driver": "Liam Lawson",
    "code": "LAW",
    "team": "RB F1 Team",
-   "points": 89.0,
+   "points": 91.0,
    "wins": 0
   },
   {
