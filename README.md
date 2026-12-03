@@ -525,3 +525,7 @@ Izvor: Windsor.ai, povezani GA4 okretaji.com, Instagram okretaji, Facebook Organ
 - `scripts/race_results.py` preuzima rezultate F1 iz Jolpice i MotoGP klasifikaciju glavne utrke iz MotoGP Results API-ja. Svaka se serija osvježava zasebno. Ako novi rezultat još nije objavljen ili izvor zakaže, ostaje prethodni poredak.
 - Workflow `osvjezi-rezultate.yml` provjerava podatke svakih pet minuta od petka do ponedjeljka, ostatak tjedna svaka tri sata. Prikaz izravno čita javni `race-results.json` s glavne grane i koristi objavljenu kopiju ako taj pristup privremeno zakaže. Otvorena stranica podatke provjerava jednom u minuti dok je vidljiva.
 - Vrijeme prikaza ovisi o objavi klasifikacije, rasporedu GitHub Actions i predmemoriji GitHuba. Promjena skripte ili konfiguracije također pokreće provjeru. Za ručno osvježavanje pokrenuti **Osvježi rezultate F1 i MotoGP** na kartici Actions.
+
+### 3. prosinca 2026. — Mansell u Dallasu
+
+- Dodan članak `mansell-dallas-1984.html` u rubriku Iza kacige, popis članaka na naslovnici i sitemap. Fotografija: twm1340 / Wikimedia Commons, CC BY-SA 2.0. Izvori i poveznica na licencu su u članku.
