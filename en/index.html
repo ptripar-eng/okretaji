@@ -859,7 +859,7 @@ function renderRace(r,schedule){
   function tick(){
     const ms=start-Date.now();
     const finished=result?.dataset.resultDate===r.date;
-    const title=finished?"Last race":ms<=0?"Current race":nextTitle;
+    const title=finished?"Latest race":ms<=0?"Current race":nextTitle;
     if(heading.textContent!==title){
       heading.textContent=title;
       gear.dataset.n="2: "+title;
@@ -867,7 +867,7 @@ function renderRace(r,schedule){
       if(gear.getAttribute("aria-current")==="true")setGear("utrka");
     }
     if(finished||ms<=0){
-      const message=finished?`Winner · ${result.querySelector("ol li")?.textContent}`:"Results after the race";
+      const message=finished?`Winner &middot; ${result.querySelector("ol li")?.textContent}`:"Standings after the race";
       if(message===status)return;
       status=message;
       const box=el("div",null,message);

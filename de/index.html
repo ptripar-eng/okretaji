@@ -867,12 +867,12 @@ function renderRace(r,schedule){
       if(gear.getAttribute("aria-current")==="true")setGear("utrka");
     }
     if(finished||ms<=0){
-      const message=finished?`Sieger · ${result.querySelector("ol li")?.textContent}`:"Ergebnisse nach dem Rennen";
+      const message=finished?`Sieger · ${result.querySelector("ol li")?.textContent}`:"Stand nach dem Rennen";
       if(message===status)return;
       status=message;
       const box=el("div",null,message);
       if(finished){
-        const link=el("a",null,"Vollständiges Rennergebnis");
+        const link=el("a",null,"Gesamtes Rennergebnis");
         link.href="#result-f1";
         link.addEventListener("click",()=>{result.querySelector("details").open=true;});
         box.append(document.createElement("br"),link);
