@@ -529,3 +529,9 @@ Izvor: Windsor.ai, povezani GA4 okretaji.com, Instagram okretaji, Facebook Organ
 ### 3. prosinca 2026. — Mansell u Dallasu
 
 - Dodan članak `mansell-dallas-1984.html` u rubriku Iza kacige, popis članaka na naslovnici i sitemap. Fotografija: twm1340 / Wikimedia Commons, CC BY-SA 2.0. Izvori i poveznica na licencu su u članku.
+
+### Rezultati treninga F1 i MotoGP — 6. 12. 2026.
+
+- Ispod rezultata utrke na naslovnici i na stranicama F1 i MotoGP (HR/EN/DE) prikazuje se posljednji vikend s objavljenim treninzima. Svaki trening prikazuje najbržeg vozača i vrijeme, a otvaranjem se vidi cijeli poredak, momčadi i najbolji krugovi.
+- Isti workflow osvježava F1 FP1–FP3 iz OpenF1 te MotoGP FP1, petkov trening za ulazak u Q2 i FP2 iz MotoGP Results API-ja. Objavljuju se samo dovršene sesije s dostupnom klasifikacijom. Na sprint vikendu F1 prikazuje se samo održani slobodni trening.
+- `race-results.json` čuva treninge u ključevima `f1-practice` i `motogp-practice`. Prethodni dostupni podaci ostaju pri nedostupnosti izvora. Objavljeni trening s novog vikenda zamjenjuje prethodni vikend, a sesije istog vikenda nadopunjuju se.
