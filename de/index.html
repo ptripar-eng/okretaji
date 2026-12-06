@@ -852,10 +852,40 @@ function renderRace(r,schedule){
   const start=when(r.date,r.time);
   $("raceWhere").textContent=`${r.circuit} · ${r.locality||""}${r.country?", "+r.country:""} · ${start.toLocaleString("de-DE",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}`;
   const cnt=$("count");
-  function tick(){const ms=start-Date.now();cnt.innerHTML="";if(ms<=0){cnt.append(el("div",null,"Das Rennen läuft oder ist beendet"));return;}
+  const heading=$("h-utrka"), nextTitle=heading.textContent;
+  const gear=document.querySelector('.gate button[data-t="utrka"]');
+  const result=document.querySelector('[data-race-results="f1"]');
+  let status;
+  function tick(){
+    const ms=start-Date.now();
+    const finished=result?.dataset.resultDate===r.date;
+    const title=finished?"Letztes Rennen":ms<=0?"Aktuelles Rennen":nextTitle;
+    if(heading.textContent!==title){
+      heading.textContent=title;
+      gear.dataset.n="2: "+title;
+      gear.setAttribute("aria-label",title);
+      if(gear.getAttribute("aria-current")==="true")setGear("utrka");
+    }
+    if(finished||ms<=0){
+      const message=finished?`Sieger · ${result.querySelector("ol li")?.textContent}`:"Ergebnisse nach dem Rennen";
+      if(message===status)return;
+      status=message;
+      const box=el("div",null,message);
+      if(finished){
+        const link=el("a",null,"Vollständiges Rennergebnis");
+        link.href="#result-f1";
+        link.addEventListener("click",()=>{result.querySelector("details").open=true;});
+        box.append(document.createElement("br"),link);
+      }
+      cnt.replaceChildren(box);
+      return;
+    }
+    cnt.replaceChildren();
     const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
     for(const [v,l] of [[d,"dana"],[h,"sati"],[m,"minuta"]]){const b=el("div");b.append(el("b",null,String(v)),el("span",null,l));cnt.append(b);}}
-  tick(); setInterval(tick,30000);
+  tick();
+  setInterval(tick,30000);
+  result?.addEventListener("race-result-updated",tick);
   // obris staze
   const tr=$("track"); tr.innerHTML="";
   if(r.track&&r.track.path){
@@ -991,5 +1021,5 @@ update();setInterval(update,1000);
 </script>
 
 
-<script src="/analytics-consent.js" defer></script><script src="/assets/race-results.js" defer></script></body>
+<script src="/analytics-consent.js" defer></script><script src="/assets/race-results.js?v=2" defer></script></body>
 </html>

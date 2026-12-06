@@ -540,3 +540,7 @@ Izvor: Windsor.ai, povezani GA4 okretaji.com, Instagram okretaji, Facebook Organ
 
 - F1 utrke i slobodni treninzi sada koriste Formula1.com. Skripta pronalazi vikend u službenom kalendaru, čita vremena sesija iz rasporeda te preuzima službene tablice. Najbolji krug računa iz vremena vodećeg i objavljenog zaostatka kad tablica prikazuje samo zaostatak.
 - Početni zapis sadrži službeni poredak VN Abu Dhabija za svih 22 vozača. MotoGP utrke i treninzi i dalje dolaze iz službenog MotoGP Results API-ja.
+
+### Status F1 utrke na naslovnici — 6. 12. 2026.
+
+- Kartica utrke i oznaka u navigaciji na HR/EN/DE naslovnicama prelaze na „Posljednja utrka” kad poredak pripada istom datumu kao prikazana utrka. Kartica odmah prikazuje pobjednika i poveznicu na cijeli poredak. Od starta do objave poretka prikazuje „Aktualna utrka”, a za budući termin zadržava odbrojavanje.
