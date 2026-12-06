@@ -45,6 +45,8 @@
     podium.hidden = false;
     details.hidden = false;
     loaded.set(panel, { date: race.date, signature });
+    panel.dataset.resultDate = race.date;
+    panel.dispatchEvent(new Event("race-result-updated"));
   }
 
   function resultTable(rows, title, lastColumn, lastValue) {
