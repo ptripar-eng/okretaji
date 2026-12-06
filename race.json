@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T07:45+00:00",
+ "updated": "2026-12-06T20:40+00:00",
  "season": "2026",
  "round": 23,
  "rounds": 23,
@@ -29,6 +29,12 @@
  },
  "winners": [
   {
+   "season": "2026",
+   "driver": "Max Verstappen",
+   "team": "Red Bull",
+   "grid": "4"
+  },
+  {
    "season": "2025",
    "driver": "Max Verstappen",
    "team": "Red Bull",
@@ -51,12 +57,6 @@
    "driver": "Max Verstappen",
    "team": "Red Bull",
    "grid": "1"
-  },
-  {
-   "season": "2021",
-   "driver": "Max Verstappen",
-   "team": "Red Bull",
-   "grid": "1"
   }
  ],
  "standings": [
@@ -65,7 +65,7 @@
    "driver": "Andrea Kimi Antonelli",
    "code": "ANT",
    "team": "Mercedes",
-   "points": 427.0,
+   "points": 442.0,
    "wins": 10
   },
   {
@@ -73,39 +73,39 @@
    "driver": "Max Verstappen",
    "code": "VER",
    "team": "Red Bull",
-   "points": 316.0,
-   "wins": 4
+   "points": 341.0,
+   "wins": 5
   },
   {
    "pos": 3,
    "driver": "George Russell",
    "code": "RUS",
    "team": "Mercedes",
-   "points": 282.0,
+   "points": 292.0,
    "wins": 3
   },
   {
    "pos": 4,
-   "driver": "Lewis Hamilton",
-   "code": "HAM",
-   "team": "Ferrari",
-   "points": 275.0,
-   "wins": 1
-  },
-  {
-   "pos": 5,
    "driver": "Lando Norris",
    "code": "NOR",
    "team": "McLaren",
-   "points": 274.0,
+   "points": 286.0,
    "wins": 3
+  },
+  {
+   "pos": 5,
+   "driver": "Lewis Hamilton",
+   "code": "HAM",
+   "team": "Ferrari",
+   "points": 283.0,
+   "wins": 1
   },
   {
    "pos": 6,
    "driver": "Charles Leclerc",
    "code": "LEC",
    "team": "Ferrari",
-   "points": 256.0,
+   "points": 262.0,
    "wins": 1
   },
   {
@@ -113,7 +113,7 @@
    "driver": "Oscar Piastri",
    "code": "PIA",
    "team": "McLaren",
-   "points": 182.0,
+   "points": 200.0,
    "wins": 0
   },
   {
@@ -121,7 +121,7 @@
    "driver": "Isack Hadjar",
    "code": "HAD",
    "team": "Red Bull",
-   "points": 126.0,
+   "points": 130.0,
    "wins": 0
   },
   {
@@ -137,7 +137,7 @@
    "driver": "Pierre Gasly",
    "code": "GAS",
    "team": "Alpine F1 Team",
-   "points": 52.0,
+   "points": 54.0,
    "wins": 0
   }
  ],
