@@ -1,15 +1,17 @@
 """Refresh the latest published race and practice classifications for the site."""
 import json
+import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
+from functools import lru_cache
+from html import unescape
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 OUT = Path(__file__).resolve().parents[1] / "race-results.json"
-F1 = "https://api.jolpi.ca/ergast/f1"
+F1 = "https://www.formula1.com"
 MOTOGP = "https://api.motogp.pulselive.com/motogp/v1/results"
-OPENF1 = "https://api.openf1.org/v1"
 NOW = datetime.now(timezone.utc)
 TODAY = NOW.date()
 FINISHED = {"FINISHED", "OFFICIAL", "PROVISIONAL"}
@@ -23,26 +25,127 @@ def get(url, **params):
         return json.load(response)
 
 
-def formula_one():
-    for season in (TODAY.year, TODAY.year - 1):
-        payload = get(f"{F1}/{season}/last/results/", limit=100)["MRData"]
-        races = payload["RaceTable"]["Races"]
-        if not races:
+@lru_cache
+def f1_page(path):
+    request = Request(F1 + path, headers={"User-Agent": "Okretaji/1.0 (https://okretaji.com)"})
+    with urlopen(request, timeout=20) as response:
+        return response.read().decode("utf-8")
+
+
+def html_text(fragment):
+    return " ".join(unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
+
+
+def f1_weekends():
+    for year in (TODAY.year, TODAY.year - 1):
+        calendar = f1_page(f"/en/racing/{year}")
+        cards = re.findall(r'<a\b[^>]*href="(/en/racing/\d{4}/[\w-]+)"[^>]*>(.*?)</a>', calendar, re.S)
+        rounds = {}
+        for path, card in cards:
+            if not path.startswith(f"/en/racing/{year}/"):
+                continue
+            label = html_text(card)
+            number = re.search(r"\bROUND (\d+)\b", label, re.I)
+            dates = re.search(
+                r"\b(\d{1,2})(?: ([A-Za-z]{3}))?\s*[-–]\s*\d{1,2} ([A-Za-z]{3})\b", label
+            )
+            if number and dates:
+                day, start_month, end_month = dates.groups()
+                start = datetime.strptime(f"{year} {start_month or end_month} {day}", "%Y %b %d").date()
+                if start <= TODAY:
+                    rounds[int(number[1])] = path
+        if not rounds and year < TODAY.year:
+            raise ValueError("No dated rounds in the official F1 calendar")
+        for number in sorted(rounds, reverse=True):
+            yield f1_weekend(rounds[number])
+
+
+@lru_cache
+def f1_weekend(path):
+    page = f1_page(path)
+    for block in re.findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', page, re.S):
+        data = json.loads(block)
+        if data.get("@type") == "SportsEvent" and data.get("subEvent"):
+            break
+    else:
+        raise ValueError(f"No official F1 schedule at {path}")
+
+    links = re.findall(r'href="(/en/results/\d{4}/races/\d+/[\w-]+)/(race-result|practice/[123])"', page)
+    return data["subEvent"], {session: base + "/" + session for base, session in links}
+
+
+def f1_rows(path, practice=False):
+    page = f1_page(path)
+    for table in re.findall(r"<table\b[^>]*>(.*?)</table>", page, re.S):
+        headers = [html_text(h).upper() for h in re.findall(r"<th\b[^>]*>(.*?)</th>", table, re.S)]
+        if not {"POS.", "DRIVER", "TEAM"}.issubset(headers):
             continue
-        race = races[0]
-        results = race["Results"]
-        if len(results) != int(payload["total"]):
-            raise ValueError("Incomplete F1 results response")
+        value_column = next((h for h in headers if h.startswith("TIME")), None) if practice else "PTS."
+        if value_column not in headers:
+            continue
         rows = []
-        for result in results:
-            driver = result["Driver"]
-            rows.append({
-                "position": result["positionText"],
-                "driver": f'{driver["givenName"]} {driver["familyName"]}',
-                "team": result["Constructor"]["name"],
-                "points": float(result["points"]),
-            })
-        return {"name": race["raceName"], "date": race["date"], "rows": rows}
+        for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", table, re.S):
+            cells = re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.S)
+            if len(cells) != len(headers):
+                continue
+            fields = dict(zip(headers, cells))
+            driver = re.sub(r'<span class="md:hidden">[^<]*</span>', "", fields["DRIVER"])
+            result = {
+                "position": html_text(fields["POS."]),
+                "driver": html_text(driver),
+                "team": html_text(fields["TEAM"]),
+            }
+            value = html_text(fields[value_column])
+            if practice:
+                result["time"] = f1_lap_time(value, rows[0]["time"] if rows else None)
+            else:
+                result["points"] = float(value or 0)
+            rows.append(result)
+        if valid_rows(rows) and (not practice or rows[0]["time"]):
+            return rows
+    return []
+
+
+def f1_lap_time(value, leader):
+    if re.fullmatch(r"\d+:\d{2}\.\d{3}", value):
+        return value
+    if leader and re.fullmatch(r"\+\d+\.\d{3}s", value):
+        minutes, seconds = leader.split(":")
+        millis = int(minutes) * 60000 + int(seconds.replace(".", "")) + int(value[1:-1].replace(".", ""))
+        minutes, remainder = divmod(millis, 60000)
+        return f"{minutes}:{remainder / 1000:06.3f}"
+    return None
+
+
+def formula_one():
+    for schedule, links in f1_weekends():
+        race = next((s for s in schedule if s["name"].startswith("Race - ")), None)
+        if race is None or "race-result" not in links:
+            continue
+        start = datetime.fromisoformat(race["startDate"])
+        if start > NOW:
+            continue
+        rows = f1_rows(links["race-result"])
+        if rows:
+            return {"name": race["name"].split(" - ", 1)[1], "date": start.date().isoformat(), "rows": rows}
+
+
+def formula_one_practice():
+    for schedule, links in f1_weekends():
+        sessions = []
+        name = None
+        for session in schedule:
+            match = re.match(r"Practice ([123]) - (.+)", session["name"])
+            if not match or datetime.fromisoformat(session["endDate"]) > NOW:
+                continue
+            number, name = match.groups()
+            path = links.get(f"practice/{number}")
+            rows = f1_rows(path, practice=True) if path else []
+            if rows:
+                start = datetime.fromisoformat(session["startDate"]).isoformat()
+                sessions.append({"code": f"FP{number}", "start": start, "rows": rows})
+        if sessions:
+            return practice_weekend(name, sorted(sessions, key=lambda s: s["start"], reverse=True))
 
 
 def motogp_weekends():
@@ -78,50 +181,6 @@ def motogp():
         } for rider in payload["classification"] or []]
         if valid_rows(rows):
             return {"name": name, "date": race["date"][:10], "rows": rows}
-
-
-def lap_time(seconds):
-    if seconds is None:
-        return None
-    minutes, millis = divmod(round(seconds * 1000), 60000)
-    return f"{minutes}:{millis / 1000:06.3f}"
-
-
-def formula_one_practice():
-    for year in (TODAY.year, TODAY.year - 1):
-        meetings = get(f"{OPENF1}/meetings", year=year)
-        names = {m["meeting_key"]: m["meeting_name"] for m in meetings if m["meeting_name"].endswith("Grand Prix")}
-        schedule = get(f"{OPENF1}/sessions", year=year, session_type="Practice")
-        finished = sorted(
-            (s for s in schedule if s["meeting_key"] in names
-             and not s.get("is_cancelled") and datetime.fromisoformat(s["date_end"]) <= NOW),
-            key=lambda s: s["date_start"], reverse=True,
-        )
-        if not finished:
-            continue
-        meeting = finished[0]["meeting_key"]
-        sessions = []
-        for session in finished:
-            if session["meeting_key"] != meeting:
-                continue
-            key = session["session_key"]
-            classification = get(f"{OPENF1}/session_result", session_key=key)
-            if not classification:
-                continue
-            drivers = {d["driver_number"]: d for d in get(f"{OPENF1}/drivers", session_key=key)}
-            rows = []
-            for entry in sorted(classification, key=lambda e: e["position"] or float("inf")):
-                driver = drivers[entry["driver_number"]]
-                rows.append({
-                    "position": entry["position"] or "—",
-                    "driver": f'{driver["first_name"]} {driver["last_name"]}',
-                    "team": driver.get("team_name") or "",
-                    "time": lap_time(entry.get("duration")),
-                })
-            if valid_rows(rows) and rows[0]["time"]:
-                sessions.append({"code": f'FP{session["session_name"].split()[-1]}',
-                                 "start": session["date_start"], "rows": rows})
-        return practice_weekend(names[meeting], sessions)
 
 
 def motogp_practice():
@@ -175,9 +234,9 @@ def main():
                     if result["sessions"][0]["start"] < cached.get("sessions", [{}])[0].get("start", ""):
                         continue
                     if cached.get("name") == result["name"]:
-                        sessions = {s["start"]: s for s in cached["sessions"]
+                        sessions = {s["code"]: s for s in cached["sessions"]
                                     if s["start"][:4] == result["date"][:4]}
-                        sessions.update({s["start"]: s for s in result["sessions"]})
+                        sessions.update({s["code"]: s for s in result["sessions"]})
                         result["sessions"] = sorted(sessions.values(), key=lambda s: s["start"], reverse=True)
                 elif not valid_rows(result["rows"]):
                     raise ValueError("Incomplete race classification")
