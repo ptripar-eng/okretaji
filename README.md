@@ -535,3 +535,8 @@ Izvor: Windsor.ai, povezani GA4 okretaji.com, Instagram okretaji, Facebook Organ
 - Ispod rezultata utrke na naslovnici i na stranicama F1 i MotoGP (HR/EN/DE) prikazuje se posljednji vikend s objavljenim treninzima. Svaki trening prikazuje najbržeg vozača i vrijeme, a otvaranjem se vidi cijeli poredak, momčadi i najbolji krugovi.
 - Isti workflow osvježava F1 FP1–FP3 iz OpenF1 te MotoGP FP1, petkov trening za ulazak u Q2 i FP2 iz MotoGP Results API-ja. Objavljuju se samo dovršene sesije s dostupnom klasifikacijom. Na sprint vikendu F1 prikazuje se samo održani slobodni trening.
 - `race-results.json` čuva treninge u ključevima `f1-practice` i `motogp-practice`. Prethodni dostupni podaci ostaju pri nedostupnosti izvora. Objavljeni trening s novog vikenda zamjenjuje prethodni vikend, a sesije istog vikenda nadopunjuju se.
+
+### Službeni izvor rezultata F1 — 6. 12. 2026.
+
+- F1 utrke i slobodni treninzi sada koriste Formula1.com. Skripta pronalazi vikend u službenom kalendaru, čita vremena sesija iz rasporeda te preuzima službene tablice. Najbolji krug računa iz vremena vodećeg i objavljenog zaostatka kad tablica prikazuje samo zaostatak.
+- Početni zapis sadrži službeni poredak VN Abu Dhabija za svih 22 vozača. MotoGP utrke i treninzi i dalje dolaze iz službenog MotoGP Results API-ja.
