@@ -1,3 +1,7 @@
+## 2026-12-14 - Objava članka o Robertu Kubici
+
+- Dodan priloženi članak o Kubici, kartica na naslovnici i URL u sitemapu. Naslovna fotografija pobjedničkog žutog Ferrarija #83 s Le Mansa 2025. koristi provjerenu Wikimedia poveznicu i potpis Lukas Raich, CC BY-SA 4.0.
+
 ## 2026-11-24 — Márquez dokumentarna kompilacija: priprema i izvorna arhiva
 
 - Po korisnikovu OK krenuto u pripremu stvarne 35–40 s kompilacije od početaka do desetog ukupnog naslova. U editorial/marquez-deset-naslova-montaza.md spremljeni montažni raspored, kandidati i status svakog izvora; to nije gotov video.
